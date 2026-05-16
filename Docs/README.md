@@ -280,6 +280,8 @@ Input and Output files and their locations are summarized below.
 ## Standard-cell characterization (command: [*libchar*](https://github.com/ABKGroup/PROBE3.0/blob/e24c2d6c2f23013d048c8149c86e0f094ac6230a/DesignEnablement/Cadence_Synopsys/Makefile#L117))
 This step is the characterization step for liberty and ldb generation. As this step uses Cadence Liberate, this tool must be installed before the command can be run. For PROBE3.0, Liberate version 16.1 was used.
 
+> The bundled `.db` and `.ldb.gz` files use the previous characterization thresholds. Run `make dbconv` with Synopsys Library Compiler to build `.db` files from the updated `.lib` files. Run `make libchar` with Cadence Liberate to recharacterize the cells and regenerate `.ldb.gz` files with the updated thresholds.
+
 To make this *libchar* run properly, the variables below must be set properly in the *config.mk* file.
 
 <img src="img/libchar.png" width=250px>
