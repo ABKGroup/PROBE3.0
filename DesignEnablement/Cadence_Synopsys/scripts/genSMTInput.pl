@@ -3245,7 +3245,9 @@ while ( $isEnd == 0 ) {
         #MSK
         if ( $fromMetal == $toMetal && $fromMetal == 3 ) {
             if ( $toCol == 0 && $fromCol == 0 ) {
-                $str .= "(assert (= M_$udEdges[$udeIndex][1]_$udEdges[$udeIndex][2] false))\n";
+                my $edge = "M_$udEdges[$udeIndex][1]_$udEdges[$udeIndex][2]";
+                setVar( $edge, 2 );
+                $str .= "(assert (= $edge false))\n";
             }
         }
 
@@ -3276,7 +3278,9 @@ while ( $isEnd == 0 ) {
             ##MSK
             if ( $fromMetal == $toMetal && $fromMetal == 3 ) {
                 if ( $toCol == 0 && $fromCol == 0 ) {
-                    $str .= "(assert (= N$nets[$netIndex][1]\_E_$udEdges[$udeIndex][1]_$udEdges[$udeIndex][2] false))\n";
+                    my $edge = "N$nets[$netIndex][1]\_E_$udEdges[$udeIndex][1]_$udEdges[$udeIndex][2]";
+                    setVar( $edge, 2 );
+                    $str .= "(assert (= $edge false))\n";
                 }
             }
 
@@ -3311,9 +3315,9 @@ while ( $isEnd == 0 ) {
                 #MSK
                 if ( $fromMetal == $toMetal && $fromMetal == 3 ) {
                     if ( $toCol == 0 && $fromCol == 0 ) {
-                        $str .= "(assert (= N$nets[$netIndex][1]\_";
-                        $str .= "C$commodityIndex\_";
-                        $str .= "E_$udEdges[$udeIndex][1]_$udEdges[$udeIndex][2] false)))\n";
+                        my $edge = "N$nets[$netIndex][1]\_C$commodityIndex\_E_$udEdges[$udeIndex][1]_$udEdges[$udeIndex][2]";
+                        setVar( $edge, 2 );
+                        $str .= "(assert (= $edge false))\n";
                     }
                 }
 
