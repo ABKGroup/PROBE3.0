@@ -467,7 +467,7 @@ sub mergeVertices{
 	$cur_cnt = keys %h_metal;
 	while($cur_cnt > 0){
 		if($prev_cnt == $cur_cnt){
-			foreach my $key(keys %h_metal){
+			foreach my $key(sort keys %h_metal){
 				my $idx = $h_metal{$key};
 				my $netID = $h_net{$final_metal[$idx][0]."_".$final_metal[$idx][0]."_".$final_metal[$idx][1]."_".$final_metal[$idx][2]."_".$final_metal[$idx][3]."_".$final_metal[$idx][4]};
 				push(@m_metal, [($final_metal[$idx][0], $final_metal[$idx][1], $final_metal[$idx][2], $final_metal[$idx][3], $final_metal[$idx][4], $netID)]);
@@ -478,7 +478,7 @@ sub mergeVertices{
 			}
 		}
 		$prev_cnt = keys %h_metal;
-		foreach my $key(keys %h_metal){
+		foreach my $key(sort keys %h_metal){
 			my $idx = $h_metal{$key};
 			for(my $i=0; $i<=$#m_metal; $i++){
 				if($m_metal[$i][0] eq $final_metal[$idx][0]){

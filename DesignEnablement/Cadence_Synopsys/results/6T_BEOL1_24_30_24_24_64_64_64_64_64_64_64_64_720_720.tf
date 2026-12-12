@@ -36,7 +36,7 @@ Layer "M0" {
   defaultWidth = 0.014
   minWidth = 0.014
   minSpacing = 0.010
-  minArea = 0.000
+  minArea = 0.000288
   endOfLine1NeighborEndToEndThreshold = 0.024
   endOfLine1NeighborEndToEndThreshold2 = 0.024
   endOfLine1NeighborEndToEndParallelWidth = 0.000 
@@ -55,8 +55,8 @@ Layer "V0" {
   color = "cyan"
   cutTblSize = 1 
   cutNameTbl = ( Vx )
-  cutWidthTbl = ( 0.012 )
-  cutHeightTbl = ( 0.012 )
+  cutWidthTbl = ( 0.014 )
+  cutHeightTbl = ( 0.014 )
   cutDataTypeTbl = ( 0 ) 
   enclosureTblSize = 4
   enclosureTbl = ( Vx, -1.0, -1.0, 0.007, 0.0, -1.0, -1.0,
@@ -80,7 +80,7 @@ Layer "M1" {
   defaultWidth = 0.015
   minWidth = 0.015
   minSpacing = 0.015
-  minArea = 0.000
+  minArea = 0.00045
   endOfLine1NeighborEndToEndThreshold = 0.030
   endOfLine1NeighborEndToEndThreshold2 = 0.030
   endOfLine1NeighborEndToEndParallelWidth = 0.000 
@@ -124,7 +124,7 @@ Layer "M2" {
   defaultWidth = 0.014
   minWidth = 0.014
   minSpacing = 0.010
-  minArea = 0.000
+  minArea = 0.000288
   endOfLine1NeighborEndToEndThreshold = 0.024
   endOfLine1NeighborEndToEndThreshold2 = 0.024
   endOfLine1NeighborEndToEndParallelWidth = 0.000 
@@ -143,8 +143,8 @@ Layer "V2" {
   color = "cyan"
   cutTblSize = 1 
   cutNameTbl = ( Vx )
-  cutWidthTbl = ( 0.012 )
-  cutHeightTbl = ( 0.012 )
+  cutWidthTbl = ( 0.014 )
+  cutHeightTbl = ( 0.014 )
   cutDataTypeTbl = ( 0 ) 
   enclosureTblSize = 4
   enclosureTbl = ( Vx, -1.0, -1.0, 0.007, 0.0, -1.0, -1.0,
@@ -168,7 +168,7 @@ Layer "M3" {
   defaultWidth = 0.014
   minWidth = 0.014
   minSpacing = 0.010
-  minArea = 0.000
+  minArea = 0.000288
   endOfLine1NeighborEndToEndThreshold = 0.024
   endOfLine1NeighborEndToEndThreshold2 = 0.024
   endOfLine1NeighborEndToEndParallelWidth = 0.000 
@@ -187,8 +187,8 @@ Layer "V3" {
   color = "cyan"
   cutTblSize = 1 
   cutNameTbl = ( Vx )
-  cutWidthTbl = ( 0.012 )
-  cutHeightTbl = ( 0.012 )
+  cutWidthTbl = ( 0.014 )
+  cutHeightTbl = ( 0.014 )
   cutDataTypeTbl = ( 0 ) 
   enclosureTblSize = 4
   enclosureTbl = ( Vx, -1.0, -1.0, 0.007, 0.0, -1.0, -1.0,
@@ -212,7 +212,7 @@ Layer "M4" {
   defaultWidth = 0.032
   minWidth = 0.032
   minSpacing = 0.032
-  minArea = 0.002
+  minArea = 0.002048
   endOfLine1NeighborEndToEndThreshold = 0.064
   endOfLine1NeighborEndToEndThreshold2 = 0.064
   endOfLine1NeighborEndToEndParallelWidth = 0.000 
@@ -256,7 +256,7 @@ Layer "M5" {
   defaultWidth = 0.032
   minWidth = 0.032
   minSpacing = 0.032
-  minArea = 0.002
+  minArea = 0.002048
   endOfLine1NeighborEndToEndThreshold = 0.064
   endOfLine1NeighborEndToEndThreshold2 = 0.064
   endOfLine1NeighborEndToEndParallelWidth = 0.000 
@@ -300,7 +300,7 @@ Layer "M6" {
   defaultWidth = 0.032
   minWidth = 0.032
   minSpacing = 0.032
-  minArea = 0.002
+  minArea = 0.002048
   endOfLine1NeighborEndToEndThreshold = 0.064
   endOfLine1NeighborEndToEndThreshold2 = 0.064
   endOfLine1NeighborEndToEndParallelWidth = 0.000 
@@ -344,7 +344,7 @@ Layer "M7" {
   defaultWidth = 0.032
   minWidth = 0.032
   minSpacing = 0.032
-  minArea = 0.002
+  minArea = 0.002048
   endOfLine1NeighborEndToEndThreshold = 0.064
   endOfLine1NeighborEndToEndThreshold2 = 0.064
   endOfLine1NeighborEndToEndParallelWidth = 0.000 
@@ -388,7 +388,7 @@ Layer "M8" {
   defaultWidth = 0.032
   minWidth = 0.032
   minSpacing = 0.032
-  minArea = 0.002
+  minArea = 0.002048
   endOfLine1NeighborEndToEndThreshold = 0.064
   endOfLine1NeighborEndToEndThreshold2 = 0.064
   endOfLine1NeighborEndToEndParallelWidth = 0.000 
@@ -432,7 +432,7 @@ Layer "M9" {
   defaultWidth = 0.032
   minWidth = 0.032
   minSpacing = 0.032
-  minArea = 0.002
+  minArea = 0.002048
   endOfLine1NeighborEndToEndThreshold = 0.064
   endOfLine1NeighborEndToEndThreshold2 = 0.064
   endOfLine1NeighborEndToEndParallelWidth = 0.000 
@@ -476,7 +476,7 @@ Layer "M10" {
   defaultWidth = 0.032
   minWidth = 0.032
   minSpacing = 0.032
-  minArea = 0.002
+  minArea = 0.002048
   endOfLine1NeighborEndToEndThreshold = 0.064
   endOfLine1NeighborEndToEndThreshold2 = 0.064
   endOfLine1NeighborEndToEndParallelWidth = 0.000 
@@ -520,7 +520,7 @@ Layer "M11" {
   defaultWidth = 0.032
   minWidth = 0.032
   minSpacing = 0.032
-  minArea = 0.002
+  minArea = 0.002048
   endOfLine1NeighborEndToEndThreshold = 0.064
   endOfLine1NeighborEndToEndThreshold2 = 0.064
   endOfLine1NeighborEndToEndParallelWidth = 0.000 
@@ -564,7 +564,7 @@ Layer "M12" {
   defaultWidth = 0.360
   minWidth = 0.360
   minSpacing = 0.360
-  minArea = 0.259
+  minArea = 0.2592
   endOfLine1NeighborEndToEndThreshold = 0.720
   endOfLine1NeighborEndToEndThreshold2 = 0.720
   endOfLine1NeighborEndToEndParallelWidth = 0.000 
@@ -608,7 +608,7 @@ Layer "M13" {
   defaultWidth = 0.360
   minWidth = 0.360
   minSpacing = 0.360
-  minArea = 0.259
+  minArea = 0.2592
   endOfLine1NeighborEndToEndThreshold = 0.720
   endOfLine1NeighborEndToEndThreshold2 = 0.720
   endOfLine1NeighborEndToEndParallelWidth = 0.000 
@@ -773,7 +773,7 @@ ContactCode "V0_HV" {
   cutLayer = "V0"
   lowerLayer = "M0"
   upperLayer = "M1"
-  upperLayerEncWidth = 0.0004999999999999996
+  upperLayerEncWidth = 0.0005
   upperLayerEncHeight = 0.007
   lowerLayerEncWidth = 0.007
   lowerLayerEncHeight = 0.000
@@ -789,7 +789,7 @@ ContactCode "V1_VH" {
   upperLayer = "M2"
   upperLayerEncWidth = 0.007
   upperLayerEncHeight = 0.000
-  lowerLayerEncWidth = 0.0004999999999999996
+  lowerLayerEncWidth = 0.0005
   lowerLayerEncHeight = 0.007
   cutWidth = 0.014
   cutHeight = 0.014
@@ -816,7 +816,7 @@ ContactCode "V3_VH" {
   lowerLayer = "M3"
   upperLayer = "M4"
   upperLayerEncWidth = 0.007
-  upperLayerEncHeight = 0.009000000000000001
+  upperLayerEncHeight = 0.009
   lowerLayerEncWidth = 0.000
   lowerLayerEncHeight = 0.007
   cutWidth = 0.014
@@ -928,7 +928,7 @@ ContactCode "V11_VH" {
   lowerLayer = "M11"
   upperLayer = "M12"
   upperLayerEncWidth = 0.007
-  upperLayerEncHeight = 0.16399999999999998
+  upperLayerEncHeight = 0.164
   lowerLayerEncWidth = 0.000
   lowerLayerEncHeight = 0.007
   cutWidth = 0.032

@@ -1,3 +1,4 @@
+#!/usr/bin/tclsh
 # This script was written and developed by ABKGroup students at UCSD. However, the underlying commands and reports are copyrighted by Cadence. 
 # We thank Cadence for granting permission to share our research to help promote and foster the next generation of innovators.
 
@@ -19,6 +20,18 @@ set m2w [lindex $argv 3]
 #assume m0=m2=m3
 set m0w $m2w
 set m3w $m2w
+
+# Print a length or an area without float noise and without rounding small steps away.
+# format %.3f turned 0.0075 into 0.007 (VIA M1 enclosure) and 0.000288 into 0.000 (AREA),
+# and a raw expr printed 0.0004999999999999996. At least 3 decimals are kept, as before.
+proc fmt_num {x} {
+  set s [format %.7f $x]
+  regsub {0+$} $s {} s
+  if {[string length [lindex [split $s .] 1]] < 3} {
+    set s [format %.3f $x]
+  }
+  return $s
+}
 
 
 set ch [string range [lindex [split $libname "_"] 0] 0 end-1]
@@ -125,17 +138,24 @@ for {set i 0} {$i < $num_stack} {incr i} {
   }
 
   #ET
-  set area [format %.3f [expr $pitch*$pitch/2]]
+  set area [fmt_num [expr $pitch*$pitch/2]]
   set tspc $pitch
 
   set via_width 0.000
   if {$i == 0} { 
     set via_width 0.000
   } elseif {$i == 1} {
-    set via_width [format %.3f [expr min($m2w,[dict get $pitch_map [expr $i-1]]/2)]]
+    # Cut width is min(lower metal width, upper metal width), as in the via loops below.
+    # V0: M0 and M1
+    set via_width [format %.3f [expr min($m0w,[dict get $pitch_map $i]/2)]]
   } elseif {$i == 2} {
-    set via_width [format %.3f [expr min($m2w,$m3w)]]
+    # V1: M1 and M2
+    set via_width [format %.3f [expr min([dict get $pitch_map [expr $i-1]]/2,$m2w)]]
   } elseif {$i == 3} {
+    # V2: M2 and M3
+    set via_width [format %.3f [expr min($m2w,$m3w)]]
+  } elseif {$i == 4} {
+    # V3: M3 and M4
     set via_width [format %.3f [expr min([dict get $pitch_map $i]/2,$m3w)]]
   } else {
     set via_width [format %.3f [expr min([dict get $pitch_map $i],[dict get $pitch_map [expr $i-1]])/2]]
@@ -230,15 +250,15 @@ for {set i 1} {$i < $num_stack} {incr i} {
 
   if {[lindex [split $beol "_"] $i+1] > [lindex [split $beol "_"] $i]} {
     #set enc_u_side [expr ([format %.3f [lindex [split $beol "_"] $i+1]]-[format %.3f [lindex [split $beol "_"] $i]]) / 4000]
-    set enc_u_side [expr ($upper_width-$via_width)/2]
+    set enc_u_side [fmt_num [expr ($upper_width-$via_width)/2]]
     set enc_l_side 0.000
   } elseif {[lindex [split $beol "_"] $i+1] < [lindex [split $beol "_"] $i]} {
     #set enc_l_side [expr ([format %.3f [lindex [split $beol "_"] $i]]-[format %.3f [lindex [split $beol "_"] $i+1]]) / 4000]
-    set enc_l_side [expr ($lower_width-$via_width)/2]
+    set enc_l_side [fmt_num [expr ($lower_width-$via_width)/2]]
     set enc_u_side 0.000
   } 
 
-  set halfviawidth [format %.3f [expr $via_width / 2]]
+  set halfviawidth [fmt_num [expr $via_width / 2]]
   set enc_l_lef [expr $halfviawidth + $enc_l]
   set enc_l_side_lef [expr $halfviawidth + $enc_l_side]
   set enc_u_lef [expr $halfviawidth + $enc_u]
@@ -276,7 +296,7 @@ for {set i 1} {$i < $num_stack} {incr i} {
   }
 
   #ET
-  set area [format %.3f [expr $pitch*$pitch/2]]
+  set area [fmt_num [expr $pitch*$pitch/2]]
   set tspc $pitch
 
   set lower_width 0.000
@@ -317,20 +337,20 @@ for {set i 1} {$i < $num_stack} {incr i} {
   
   if {[lindex [split $beol "_"] $i+1] > [lindex [split $beol "_"] $i]} {
     #set enc_u_side [expr ([format %.3f [lindex [split $beol "_"] $i+1]]-[format %.3f [lindex [split $beol "_"] $i]]) / 4000]
-    set enc_u_side [expr ($upper_width-$via_width)/2]
+    set enc_u_side [fmt_num [expr ($upper_width-$via_width)/2]]
     set enc_l_side 0.000
   } elseif {[lindex [split $beol "_"] $i+1] < [lindex [split $beol "_"] $i]} {
     #set enc_l_side [expr ([format %.3f [lindex [split $beol "_"] $i]]-[format %.3f [lindex [split $beol "_"] $i+1]]) / 4000]
-    set enc_l_side [expr ($lower_width-$via_width)/2]
+    set enc_l_side [fmt_num [expr ($lower_width-$via_width)/2]]
     set enc_u_side 0.000
   } 
 
       
-  set halfviawidth [format %.3f [expr $via_width / 2]]
-  set enc_l_lef [format %.3f [expr $halfviawidth + $enc_l]]
-  set enc_l_side_lef [format %.3f [expr $halfviawidth + $enc_l_side]]
-  set enc_u_lef [format %.3f [expr $halfviawidth + $enc_u]]
-  set enc_u_side_lef [format %.3f [expr $halfviawidth + $enc_u_side]]
+  set halfviawidth [fmt_num [expr $via_width / 2]]
+  set enc_l_lef [fmt_num [expr $halfviawidth + $enc_l]]
+  set enc_l_side_lef [fmt_num [expr $halfviawidth + $enc_l_side]]
+  set enc_u_lef [fmt_num [expr $halfviawidth + $enc_u]]
+  set enc_u_side_lef [fmt_num [expr $halfviawidth + $enc_u_side]]
 
   if {$i%2==0} {
           

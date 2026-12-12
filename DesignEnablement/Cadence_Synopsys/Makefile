@@ -56,9 +56,10 @@ stdgen:
 	mkdir -p $(RESULTS_DIR)/solutionsSMT
 	mkdir -p $(RESULTS_DIR)/solutionsSMT/$(FIN)F_$(RT)T
 	$(foreach i,$(CELLS),\
-		$(SCRIPTS_DIR)/genSMTInput.pl $(INPUT_DIR)/pinLayouts_$(FIN)F_$(RT)T/$(i).pinLayout $(DR) $(MPO) $(RT);\
+		$(SCRIPTS_DIR)/genSMTInput.pl $(INPUT_DIR)/pinLayouts_$(FIN)F_$(RT)T/$(i).pinLayout $(DR) $(MPO) $(RT) || exit 1;\
 		$(Z3) $(RESULTS_DIR)/inputsSMT/$(i)_$(FIN)F_$(RT)T_$(DR)_MPO$(MPO).smt2 > $(RESULTS_DIR)/Z3/$(i)_$(FIN)F_$(RT)T_$(DR)_MPO$(MPO).z3;\
-		$(SCRIPTS_DIR)/convSMTResult.pl $(RESULTS_DIR)/Z3/$(i)_$(FIN)F_$(RT)T_$(DR)_MPO$(MPO).z3 $(i) $(RESULTS_DIR)/solutionsSMT/$(FIN)F_$(RT)T $(INPUT_DIR)/pinLayouts_$(FIN)F_$(RT)T;)
+		$(PYTHON) $(SCRIPTS_DIR)/checkSMTModel.py $(Z3) $(RESULTS_DIR)/inputsSMT/$(i)_$(FIN)F_$(RT)T_$(DR)_MPO$(MPO).smt2 $(RESULTS_DIR)/Z3/$(i)_$(FIN)F_$(RT)T_$(DR)_MPO$(MPO).z3 || exit 1;\
+		$(SCRIPTS_DIR)/convSMTResult.pl $(RESULTS_DIR)/Z3/$(i)_$(FIN)F_$(RT)T_$(DR)_MPO$(MPO).z3 $(i) $(RESULTS_DIR)/solutionsSMT/$(FIN)F_$(RT)T $(INPUT_DIR)/pinLayouts_$(FIN)F_$(RT)T || exit 1;)
 	touch stdgen.done
 
 
