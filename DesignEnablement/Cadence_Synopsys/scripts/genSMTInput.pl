@@ -1593,13 +1593,13 @@ print $out ";	# Nets              = $totalNets\n";
 print $out ";	# Pins              = $totalPins\n";
 print $out ";	# Sources           = $numSources\n";
 print $out ";	List of Sources   = ";
-foreach my $key ( keys %sources ) {
+foreach my $key ( sort keys %sources ) {
     print $out "$key ";
 }
 print $out "\n";
 print $out ";	# Sinks             = $numSinks\n";
 print $out ";	List of Sinks     = ";
-foreach my $key ( keys %sinks ) {
+foreach my $key ( sort keys %sinks ) {
     print $out "$key ";
 }
 print $out "\n";
@@ -1655,7 +1655,7 @@ print $out "(declare-const COST_SIZE_N (_ BitVec " . ( length( sprintf( "%b", $n
 for my $i ( 0 .. $numTrackH - 3 ) {
     print $out "(declare-const M2_TRACK_$i Bool)\n";
 }
-foreach my $key ( keys %h_extnets ) {
+foreach my $key ( sort keys %h_extnets ) {
     for my $i ( 0 .. $numTrackH - 3 ) {
         print $out "(declare-const N" . $key . "_M2_TRACK_$i Bool)\n";
     }
@@ -3033,7 +3033,7 @@ my $height = 3;
 while ( $isEnd == 0 ) {
     if ( ( keys %h_assign_new ) > 0 ) {
         ## Merge Assignment Information
-        foreach my $key ( keys %h_assign_new ) {
+        foreach my $key ( sort keys %h_assign_new ) {
             $h_assign{$key} = $h_assign_new{$key};
         }
         %h_assign_new = ();
@@ -3249,6 +3249,14 @@ while ( $isEnd == 0 ) {
                 setVar( $edge, 2 );
                 $str .= "(assert (= $edge false))\n";
             }
+        }
+
+        # Left boundary dummy gate (col 0) is tied to VDD and VSS by the rail LIG in genGdsLef.py,
+        # and a gate contact there removes its gate cut, so no m1-m2 contact is allowed at col 0.
+        if ( $fromMetal == 1 && $toMetal == 2 && $fromCol == 0 && $toCol == 0 ) {
+            my $edge = "M_$udEdges[$udeIndex][1]_$udEdges[$udeIndex][2]";
+            setVar( $edge, 2 );
+            $str .= "(assert (= $edge false))\n";
         }
 
     }
@@ -10364,7 +10372,7 @@ while ( $isEnd == 0 ) {
 
             #for my $netIndex (0 .. $#nets) {
             my %h_tmp = ();
-            foreach my $net ( keys %h_extnets ) {
+            foreach my $net ( sort keys %h_extnets ) {
                 my $netIndex = $h_idx{$net};
                 for my $metal ( $numMetalLayer - 1 .. $numMetalLayer - 1 ) {
                     if ( $metal == 1 ) {
@@ -10794,7 +10802,7 @@ while ( $isEnd == 0 ) {
         }
 
         # Vertical
-        foreach my $net ( keys %h_extnets ) {
+        foreach my $net ( sort keys %h_extnets ) {
             my $netIndex = $h_idx{$net};
 
             #for my $col (0 .. $numTrackV-1) {
@@ -11092,7 +11100,7 @@ while ( $isEnd == 0 ) {
         $str .= "\n";
         $str .= ";13-B. VIA enclosure for each normal vertex\n";
         $str .= ";13-C. VIA23 for each vertex\n";
-        foreach my $net ( keys %h_extnets ) {
+        foreach my $net ( sort keys %h_extnets ) {
             my $netIndex = $h_idx{$net};
             for my $metal ( 3 .. 3 ) {    # At the top-most metal layer, only vias exist.
                 if ( $metal == 1 ) {
@@ -11285,7 +11293,7 @@ while ( $isEnd == 0 ) {
         $str .= "\n";
         if ( $numMetalLayer >= 4 ) {
             $str .= ";13-D. VIA34 for each vertex\n";
-            foreach my $net ( keys %h_extnets ) {
+            foreach my $net ( sort keys %h_extnets ) {
                 my $netIndex = $h_idx{$net};
                 for my $metal ( 3 .. 3 ) {    # At the top-most metal layer, only vias exist.
                     if ( $metal == 1 ) {
@@ -12126,18 +12134,22 @@ $total_clause  = $c_c_placement + $c_c_routing + $c_c_connect + $c_c_dr;
 $total_literal = $c_l_placement + $c_l_routing + $c_l_connect + $c_l_dr;
 
 print $out ";A. Variables for Routing\n";
-foreach my $key ( keys %h_var ) {
+foreach my $key ( sort keys %h_var ) {
     print $out "(declare-const $key Bool)\n";
 }
+# Z3 rejects an empty conjunction "(and)" and a negative bit-vector literal such as "(_ bv-60 15)",
+# and drops the whole assert with an error. Write their SMT-LIB equivalents instead.
+$str =~ s/\(and\)/true/g;
+$str =~ s/\(_ bv-(\d+) (\d+)\)/(bvneg (_ bv$1 $2))/g;
 print $out $str;
-foreach my $key ( keys %h_assign ) {
+foreach my $key ( sort keys %h_assign ) {
     if ( $h_assign{$key} == 1 ) {
         print $out "(assert (= $key true))\n";
     }
 }
 if ( $BCP_Parameter == 0 ) {
     print $out ";WO BCP\n";
-    foreach my $key ( keys %h_assign_new ) {
+    foreach my $key ( sort keys %h_assign_new ) {
         if ( $h_assign_new{$key} == 1 ) {
             print $out "(assert (= $key true))\n";
         }
@@ -12186,7 +12198,7 @@ for my $row ( 0 .. $numTrackH - 3 ) {
     }
     print $out ")))\n";
 }
-foreach my $key ( keys %h_extnets ) {
+foreach my $key ( sort keys %h_extnets ) {
     my $netIndex = $h_idx{$key};
     for my $row ( 0 .. $numTrackH - 3 ) {
         print $out "(assert (= N" . $key . "_M2_TRACK_$row (or";
@@ -12651,7 +12663,7 @@ if ( $MM_Parameter >= 4 ) {
                 my $fromMetal = ( split /[a-z]/, $udEdges[$udeIndex][1] )[1];    # 1:metal 2:row 3:col
                 my $toMetal   = ( split /[a-z]/, $udEdges[$udeIndex][2] )[1];
                 if ( $fromMetal == $toMetal && $toMetal == 4 ) {
-                    foreach my $key ( keys %h_net_opt ) {
+                    foreach my $key ( sort keys %h_net_opt ) {
                         my $opt_method = $h_net_opt{$key};
                         if ( exists( $h_var{"N$key\_E_$udEdges[$udeIndex][1]_$udEdges[$udeIndex][2]"} ) ) {
                             print $out " (ite (= N$key\_E_$udEdges[$udeIndex][1]_$udEdges[$udeIndex][2] true) (_ bv$udEdges[$udeIndex][3] 32) (_ bv0 32))";
@@ -13076,4 +13088,4 @@ print "a     # literals for design rule = $c_l_dr\n";
 print "a     # clauses for placement   = $c_c_placement\n";
 print "a     # clauses for routing     = $c_c_routing\n";
 print "a     # clauses for design rule = $c_c_dr\n";
-exit(-1);
+exit(0);
